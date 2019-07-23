@@ -1,0 +1,53 @@
+
+### Transfer Transaction
+
+Transfer transaction is used to send assets between two accounts. It can hold a message of length 1024.
+To create Transfer Transaction use **new TransferTransaction()**.
+
+- Following parameters required:
+  - **$address** - The address of the recipient account.
+  - **array($mosaic)** - The array of mosaics to be sent.
+  - **$message** - The transaction message of 1024 characters.
+
+```php
+<?php
+    require "vendor/autoload.php";
+
+    use NEM\Model\Transaction\TransferTransaction;
+    use NEM\Model\Deadline;
+    use NEM\Model\Address;
+    use NEM\Model\Message;
+    use NEM\Model\Mosaic;
+    use NEM\Model\Account;
+    use NEM\Sdk\Transaction;
+    use NEM\Model\Config;
+    use NEM\Infrastructure\Network;
+
+    $config = new Config;
+    $network = new Network;
+  
+    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $wsReconnectionTimeout = 5000;
+    $networkType = Network::getIdfromName("PublicTest");
+    if ($networkType){
+        $config = $config->NewConfig($baseUrl,$networkType,$wsReconnectionTimeout);
+    }
+
+    $privateKey = "D0512165DCF74137B0D6876FC0F6F0E5BAC9F82882A56ADEBA52DBD73C13A025";
+    $deadline = new Deadline(1); //1 is time include blockchain, unit hour
+    $address = new Address("VC6UUGZLEIAGRXCJXMEUEH2QE7VVMYC3Z67RVRIN", $networkType);
+    $mosaic = new Mosaic("xpx",10);
+    $message = new Message("Hello world");
+
+    $transfer = new TransferTransaction($deadline,$address,array($mosaic),$message,$networkType);
+
+    $account = (new Account)->newAccountFromPrivateKey($privateKey,$networkType);
+    
+    $signed = $account->sign($transfer);
+
+    $transaction = new Transaction;
+    $transaction->AnnounceTransaction($config, $signed->payload);
+
+?>
+```
+
