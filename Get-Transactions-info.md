@@ -34,9 +34,9 @@
 ### Get transaction informations for a given array of transaction ids or hashes
 
 - Following parameters required:
-  - **[]Transaction ID or hash** - identifiers of transaction to get info about
-    - Example transaction id: "5D1AD25F25969800014884D5","5D0368582596980001454F40"
-    - Example transaction hash: "555C32CAECA8626A0DBB665CEB708F64C2BF7E8C8C4B6E5FB6FEA0C23EA13C94", "DB86BC55973059FFBFB4C55FD5D442984F45EFC2526C275A36B0946D529EDDE8"
+  - **Array Transaction ID or hash** - identifiers of transaction to get info about
+    - Example transaction ids: "5D1AD25F25969800014884D5","5D0368582596980001454F40"
+    - Example transaction hashes: "555C32CAECA8626A0DBB665CEB708F64C2BF7E8C8C4B6E5FB6FEA0C23EA13C94", "DB86BC55973059FFBFB4C55FD5D442984F45EFC2526C275A36B0946D529EDDE8"
 
 ```php
 <?php
@@ -96,9 +96,9 @@
 ### Get transaction statuses for a given array of transaction hashes or ids
 
 - Following parameters required:
-  - **[]Transaction ID or hash** - identifier of transaction to get their statuses
-    - Example transaction id: "5BB4D6E2415CD84B7971BBAA"
-    - Example transaction hash: "555C32CAECA8626A0DBB665CEB708F64C2BF7E8C8C4B6E5FB6FEA0C23EA13C94", "DB86BC55973059FFBFB4C55FD5D442984F45EFC2526C275A36B0946D529EDDE8"
+  - **Array Transaction ID or hash** - identifier of transaction to get their statuses
+    - Example transaction ids: "5BB4D6E2415CD84B7971BBAA"
+    - Example transaction hashes: "555C32CAECA8626A0DBB665CEB708F64C2BF7E8C8C4B6E5FB6FEA0C23EA13C94", "DB86BC55973059FFBFB4C55FD5D442984F45EFC2526C275A36B0946D529EDDE8"
 
 ```php
 <?php
