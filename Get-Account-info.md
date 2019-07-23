@@ -199,50 +199,29 @@ receiver and which have not yet been included in a block.
 ### Get multisig account information.
 
 - Following parameters required:
-  - **Address** - address of mulstisig account to get information about
+  - **$pKey** - Public Key of mulstisig account to get information about
 
-```go
-package main
+```php
+<?php
+    require "vendor/autoload.php";
+    use NEM\Model\Config;
+    use NEM\Sdk\Account;
+    use NEM\Infrastructure\Network;
 
-import (
-    "fmt"
-    "github.com/proximax-storage/go-xpx-catapult-sdk/sdk"
-    "context"
-)
+    $config = new Config;
+    $network = new Network;
+  
+    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $wsReconnectionTimeout = 5000;
+    $pKey = "E25F5E9B56973E53B7D1EE4017175A632D5E92807FA6615E9EA12498CE3DDAEB";
+    $netType = Network::getIdfromName("PublicTest");
 
-const (
-    // Catapult-api-rest server.
-    baseUrl = "http://localhost:3000"
-    // Types of network.
-    networkType = sdk.MijinTest
-    // A valid public key.
-    multisigPublicKey = "E17324EAF403B5FD747055ED3ED97CFD1000AF176FB9294C9424A2814D765A76"
-)
-
-func main() {
-
-    conf, err := sdk.NewConfig(baseUrl, networkType, time.Second * 10)
-    if err != nil {
-        fmt.Printf("NewConfig returned error: %s", err)
-        return
+    if ($netType){
+        $config = $config->NewConfig($baseUrl,$netType,$wsReconnectionTimeout);
     }
-
-    // Use the default http client
-    client := sdk.NewClient(nil, conf)
-
-    multisig, err := sdk.NewAccountFromPublicKey(publicKey, networkType)
-    if err != nil {
-        fmt.Printf("NewAccountFromPublicKey returned error: %s", err)
-        return
-    }
-
-    // Get confirmed transactions information.
-    multisigAccountInfo, err := client.Account.GetMultisigAccountInfo(context.Background(), multisig.Address)
-    if err != nil {
-        fmt.Printf("Account.GetMultisigAccountInfo returned error: %s", err)
-        return
-    }
-    fmt.Printf("%s\n", multisigAccountInfo.String() )
-}
+    $Account = new Account;
+    $acc = $Account->GetAccountMultisig($config,$pKey);
+    var_dump($acc);
+?>
 ```
 
