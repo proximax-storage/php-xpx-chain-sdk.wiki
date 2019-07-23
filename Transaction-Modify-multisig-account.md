@@ -20,9 +20,7 @@ account or edit it's properties. This is done via a
     require "vendor/autoload.php";
 
     use NEM\Model\Deadline;
-    use NEM\Model\Mosaic;
     use NEM\Model\Account;
-    use NEM\Model\PublicAccount;
     use NEM\Sdk\Transaction;
     use NEM\Model\Config;
     use NEM\Infrastructure\Network;
