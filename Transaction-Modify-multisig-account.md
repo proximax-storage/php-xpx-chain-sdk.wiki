@@ -97,180 +97,103 @@ account or edit it's properties. This is done via a
       - `MultisigCosignatoryModificationType::ADD`: Add cosignatory.
       - `MultisigCosignatoryModificationType::REMOVE`: Remove cosignatory.
 
-```go
-package main
+```php
+<?php
+    require "vendor/autoload.php";
 
-import (
-    "context"
-    "fmt"
-    "github.com/proximax-storage/go-xpx-catapult-sdk/sdk"
-    "time"
-)
+    use NEM\Model\Deadline;
+    use NEM\Model\Mosaic;
+    use NEM\Model\Account;
+    use NEM\Sdk\Transaction;
+    use NEM\Model\Config;
+    use NEM\Infrastructure\Network;
+    use NEM\Model\MultisigCosignatoryModification;
+    use NEM\Model\MultisigCosignatoryModificationType;
+    use NEM\Model\Transaction\ModifyMultisigAccountTransaction;
+    use NEM\Model\Transaction\AggregateTransaction;
+    use NEM\Model\Transaction\LockFundsTransaction;
+    use NEM\Model\Transaction\CosignatureTransaction;
+    use NEM\Utils\Utils;
 
-const (
-    // Types of network.
-    networkType = sdk.MijinTest
-    // Existing multisig private key
-    multisigPrivateKey = "3B9670B5CB19C893694FC49B461CE489BF9588BE16DBE8DC29CF06338133DEE6"
-    // Cosignature public keys
-    cosignatoryOnePrivateKey = "16DBE8DC29CF06338133DEE64FC49B461CE489BF9588BE3B9670B5CB19C89369"
-    cosignatoryTwoPrivateKey = "461CE489BF9588BE3B9670B5CB19C8936916DBE8DC29CF06338133DEE64FC49B"
-    cosignatoryToRemovePrivateKey  = "29CF06338133DEE64FC49BCB19C8936916DBE8DC461CE489BF9588BE3B9670B5"
-    // Minimal approval count
-    minimalApproval = -1
-    // Minimal removal count
-    minimalRemoval = -1
-)
-
-func main() {
-
-    conf, err := sdk.NewConfig(baseUrl, networkType, time.Second * 10)
-    if err != nil {
-        fmt.Printf("NewConfig returned error: %s", err)
-        return
+    $config = new Config;
+    $network = new Network;
+  
+    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $wsReconnectionTimeout = 5000;
+    $networkType = Network::getIdfromName("PublicTest");
+    if ($networkType){
+        $config = $config->NewConfig($baseUrl,$networkType,$wsReconnectionTimeout);
     }
 
-    // Use the default http client
-    client := sdk.NewClient(nil, conf)
-
-    // Create an account from a private key
-    multisig, err := sdk.NewAccountFromPrivateKey(multisigPrivateKey , networkType)
-    if err != nil {
-        fmt.Printf("NewAccountFromPrivateKey returned error: %s", err)
-        return
-    }
-
-    cosignerOne, err := sdk.NewAccountFromPrivateKey(cosignatoryOnePrivateKey, networkType)
-    if err != nil {
-        fmt.Printf("NewAccountFromPrivateKey returned error: %s", err)
-        return
-    }
-    cosignerTwo, err := sdk.NewAccountFromPrivateKey(cosignatoryTwoPrivateKey, networkType)
-    if err != nil {
-        fmt.Printf("NewAccountFromPrivateKey returned error: %s", err)
-        return
-    }
-    cosignerToRemove, err := sdk.NewAccountFromPrivateKey(cosignatoryToRemovePublicKey , networkType)
-    if err != nil {
-        fmt.Printf("NewAccountFromPrivateKey returned error: %s", err)
-        return
-    }
-
-    transaction, err := sdk.NewModifyMultisigAccountTransaction(
-        // The maximum amount of time to include the transaction in the blockchain.
-        sdk.NewDeadline(time.Hour * 1),
-        // The number of signatures needed to approve a transaction.
-        minimalApproval,
-        // The number of signatures needed to remove a cosignatory.
-        minimalRemoval,
-        // Array of cosigner accounts added or removed from the multisignature account.
-        []*sdk.MultisigCosignatoryModification{
-            {sdk.Remove, cosignerToRemove,},
-        },
-        networkType,
-    )
-    if err != nil {
-        fmt.Printf("NewModifyMultisigAccountTransaction returned error: %s", err)
-        return
-    }
-    // Make modify multisig transaction part of aggregate bounded
-    transaction.ToAggregate(multisig.PublicAccount)
-
-    // Create actual aggregate bounded transaction
-    aggregateBoundedTransaction, err := sdk.NewBondedAggregateTransaction(
-        sdk.NewDeadline(time.Hour * 1),
-        []sdk.Transaction{transaction},
-        networkType
-    )
-    if err != nil {
-        fmt.Printf("NewBondedAggregateTransaction returned error: %s", err)
-        return
-    }
-
-    // Sign it from multisig
-    signedAggregateBoundedTransaction, err := multisig.Sign(aggregateBoundedTransaction)
-    if err != nil {
-        fmt.Printf("Sign returned error: %s", err)
-        return
-    }
-
-    // Create lock funds transaction for aggregate bounded
-    lockFundsTrx, err := sdk.NewLockFundsTransaction(
-        // The maximum amount of time to include the transaction in the blockchain.
-        sdk.NewDeadline(time.Hour * 1),
-        // Funds to lock
-        sdk.XpxRelative(10),
-        // Duration of lock transaction in blocks
-        sdk.Duration(100),
-        // Aggregate bounded transaction for lock
-        signedAggregateBoundedTransaction,
-        networkType
-    )
-    if err != nil {
-        fmt.Printf("NewLockFundsTransaction returned error: %s", err)
-        return
-    }
-
-    // Sign transaction
-    signedTransaction, err := multisig.Sign(lockFundsTrx)
-    if err != nil {
-        fmt.Printf("Sign returned error: %s", err)
-        return
-    }
-
-    // Announce transaction
-    _, err := client.Transaction.Announce(context.Background(), signedTransaction)
-    if err != nil {
-        fmt.Printf("Transaction.Announce returned error: %s", err)
-        return
-    }
-
-    // Wait for lock funds transaction to be harvested
-    time.Sleep(30 * time.Second)
-
-    // Announce aggregate bounded transaction
-    _, _ = client.Transaction.AnnounceAggregateBonded(ctx, signedAggregateBoundedTransaction)
-    if err != nil {
-        fmt.Printf("Transaction.AnnounceAggregateBonded returned error: %s", err)
-        return
-    }
-
-    // Wait for aggregate bounded transaction to be harvested
-    time.Sleep(30 * time.Second)
+    $multisigPrivateKey = "222AC5EDF4695FA4C45DA6E33CEE8EF622267EFEB3A2664EFE116E56AF9C0726";
+	// Cosignature public keys
+	$cosignatoryOnePrivateKey      = "760B7E531925FAB015349C12093943E86FBFBE5CB831F14447ED190EC10F6B1B";
+	$cosignatoryTwoPrivateKey      = "B55478C892A6476760C5E77E443FE411F2D62B0F42496FC12EDB37F3306F8D69";
+	$cosignatoryToRemovePublicKey = "952C2E8302D2C657BC96A6FC8D72018A55F8B521A3AFC7903C88023D92CEF205";
+	// Minimal approval count
+	$minimalApproval = 1;
+	// Minimal removal count
+    $minimalRemoval = 1;
 
 
-    // Create cosignature transaction from first cosigner
-    signatureOneCosignatureTransaction := sdk.NewCosignatureTransactionFromHash(signedAggregateBoundedTransaction.Hash)
-    signedSignatureOneCosignatureTransaction, err := cosignerOne.SignCosignatureTransaction(signatureOneCosignatureTransaction)
-    if err != nil {
-        fmt.Printf("SignCosignatureTransaction returned error: %s", err)
-        return
-    }
+    $multisigAccount = (new Account)->newAccountFromPrivateKey($multisigPrivateKey,$networkType);
+    $cosignerOneAccount = (new Account)->newAccountFromPrivateKey($cosignatoryOnePrivateKey,$networkType);
+    $cosignerTwoAccount = (new Account)->newAccountFromPrivateKey($cosignatoryTwoPrivateKey,$networkType);
+    $cosignerRemoveAccount = (new Account)->newAccountFromPublicKey($cosignatoryToRemovePublicKey,$networkType);
 
-    // Announce transaction
-    _, err = client.Transaction.AnnounceAggregateBoundedCosignature(context.Background(), signedSignatureOneCosignatureTransaction)
-    if err != nil {
-        fmt.Printf("AnnounceAggregateBoundedCosignature returned error: %s", err)
-        return
-    }
+    $deadline = new Deadline(1); //1 is time include blockchain, unit hour
+    $multisigCosignatoryModifications = array(
+        new MultisigCosignatoryModification(
+            MultisigCosignatoryModificationType::REMOVE,
+            $cosignerRemoveAccount
+        )
+    );
 
-    // Create cosignature transaction from second cosigner
-    signatureTwoCosignatureTransaction := sdk.NewCosignatureTransactionFromHash(signedAggregateBoundedTransaction.Hash)
-    signedSignatureTwoCosignatureTransaction, err := cosignerTwo.SignCosignatureTransaction(signatureTwoCosignatureTransaction)
-    if err != nil {
-        fmt.Printf("SignCosignatureTransaction returned error: %s", err)
-        return
-    }
+    $multisigTransaction = new ModifyMultisigAccountTransaction(
+        new Deadline(1),
+        $minimalApproval,
+        $minimalRemoval,
+        $multisigCosignatoryModifications,
+        $networkType
+    );
 
-    // Announce transaction
-    _, err = client.Transaction.AnnounceAggregateBoundedCosignature(context.Background(), signedSignatureTwoCosignatureTransaction)
-    if err != nil {
-        fmt.Printf("AnnounceAggregateBoundedCosignature returned error: %s", err)
-        return
-    }
+    $multisigTransaction->ToAggregate($multisigAccount->publicAccount);
 
-    // Wait cosignature transaction to be harvested
-    time.Sleep(30 * time.Second)
-}
+    $aggregateBoundedTransaction = new AggregateTransaction(
+        new Deadline(1),
+        array($multisigTransaction),
+        $networkType
+    );
+
+    $signedAggregateBoundedTransaction = $cosignerOneAccount->sign($aggregateBoundedTransaction);
+
+    $mosaic = new Mosaic("xpx",10000000); //deposit mosaic
+    $duration = (new Utils)->fromBigInt(100);
+    $lockFundsTrx = new LockFundsTransaction(
+        new Deadline(1),
+        $mosaic,
+        $duration,
+        $signedAggregateBoundedTransaction,
+        $networkType
+    );
+
+    $signedTransaction = $cosignerOneAccount->sign($lockFundsTrx);
+    $transaction = new Transaction;
+    $transaction->AnnounceTransaction($config, $signedTransaction);
+    sleep(30);// 30 seconds
+
+
+    $transaction = new Transaction;
+    $transaction->AnnounceAggregateBondedTransaction($config, $signedAggregateBoundedTransaction);
+    sleep(30);// 30 seconds
+
+    $signatureTwoCosignatureTransaction = new CosignatureTransaction($aggregateBoundedTransaction);
+    $signatureTwoCosignatureTransaction->setHash($signedAggregateBoundedTransaction->getHash());
+    $signedSignatureTwoCosignatureTransaction = $cosignerTwoAccount->signCosignatureTransaction($signatureTwoCosignatureTransaction);
+    $transaction = new Transaction;
+    $transaction->AnnounceAggregateBondedCosignatureTransaction($config, $signedSignatureTwoCosignatureTransaction);
+    sleep(30);// 30 seconds
+
+?>
 ```
 
