@@ -125,18 +125,18 @@ account or edit it's properties. This is done via a
         $config = $config->NewConfig($baseUrl,$networkType,$wsReconnectionTimeout);
     }
 
-    $multisigPrivateKey = "222AC5EDF4695FA4C45DA6E33CEE8EF622267EFEB3A2664EFE116E56AF9C0726";
+    $multisigPublicKey = "E25F5E9B56973E53B7D1EE4017175A632D5E92807FA6615E9EA12498CE3DDAEB";
 	// Cosignature public keys
 	$cosignatoryOnePrivateKey      = "760B7E531925FAB015349C12093943E86FBFBE5CB831F14447ED190EC10F6B1B";
 	$cosignatoryTwoPrivateKey      = "B55478C892A6476760C5E77E443FE411F2D62B0F42496FC12EDB37F3306F8D69";
 	$cosignatoryToRemovePublicKey = "952C2E8302D2C657BC96A6FC8D72018A55F8B521A3AFC7903C88023D92CEF205";
 	// Minimal approval count
-	$minimalApproval = 1;
+	$minimalApproval = -1;
 	// Minimal removal count
-    $minimalRemoval = 1;
+    $minimalRemoval = -1;
 
 
-    $multisigAccount = (new Account)->newAccountFromPrivateKey($multisigPrivateKey,$networkType);
+    $multisigAccount = (new Account)->newAccountFromPublicKey($multisigPublicKey,$networkType);
     $cosignerOneAccount = (new Account)->newAccountFromPrivateKey($cosignatoryOnePrivateKey,$networkType);
     $cosignerTwoAccount = (new Account)->newAccountFromPrivateKey($cosignatoryTwoPrivateKey,$networkType);
     $cosignerRemoveAccount = (new Account)->newAccountFromPublicKey($cosignatoryToRemovePublicKey,$networkType);
@@ -157,7 +157,7 @@ account or edit it's properties. This is done via a
         $networkType
     );
 
-    $multisigTransaction->ToAggregate($multisigAccount->publicAccount);
+    $multisigTransaction->ToAggregate($multisigAccount);
 
     $aggregateBoundedTransaction = new AggregateTransaction(
         new Deadline(1),
