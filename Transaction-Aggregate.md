@@ -37,7 +37,7 @@ funds become available again in the account that signed the initial lock funds t
     }
 
     // Cosignature public keys
-	$firstAccountPrivateKey      = "760B7E531925FAB015349C12093943E86FBFBE5CB831F14447ED190EC10F6B1B";
+    $firstAccountPrivateKey      = "760B7E531925FAB015349C12093943E86FBFBE5CB831F14447ED190EC10F6B1B";
     $secondAccountPrivateKey      = "B55478C892A6476760C5E77E443FE411F2D62B0F42496FC12EDB37F3306F8D69";
     
     $firstAccount = (new Account)->newAccountFromPrivateKey($firstAccountPrivateKey,$networkType);
