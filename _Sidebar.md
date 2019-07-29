@@ -8,3 +8,5 @@
   * [Announces a transaction](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Menu-Announces-a-transaction)
     * [Transfer](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Transfer)
     * [Modify multisig account](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Modify-multisig-account)
+    * [Aggregate complete](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Aggregate-complete)
+    * [Aggregate bounded](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Aggregate)
