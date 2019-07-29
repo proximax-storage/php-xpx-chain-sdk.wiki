@@ -5,6 +5,7 @@
   * [Basic functions](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Basic-Functions)
   * [Get Accounts info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Account-info)
   * [Get Transactions info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Transactions-info)
+  * [Get Mosaic info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Mosaic-info)
   * [Announces a transaction](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Menu-Announces-a-transaction)
     * [Transfer](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Transfer)
     * [Modify multisig account](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Modify-multisig-account)
