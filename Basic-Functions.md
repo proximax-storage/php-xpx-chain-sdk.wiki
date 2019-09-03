@@ -5,7 +5,7 @@
 <?php
     require "vendor/autoload.php";
 
-    $keypair = new NEM\Core\KeyPair();
+    $keypair = new Proximax\Core\KeyPair();
     var_dump($keypair->getPublicKey("hex"));
     var_dump($keypair->getPrivateKey("hex"));
 ?>
@@ -26,10 +26,10 @@
 <?php
     require "vendor/autoload.php";
 
-    $networkType = "PublicTest"; 
-    $publicKey = "990585BBB7C97BB61D90410B67552D82D30738994BA7CF2B1041D1E0A6E4169B";
-    $address = \NEM\Model\Address::fromPublicKey($publicKey,$networkType);
-    var_dump($address->address);
+    $networkType = "MijinTest"; 
+    $publicKey = "952C2E8302D2C657BC96A6FC8D72018A55F8B521A3AFC7903C88023D92CEF205";
+    $account = \Proximax\Model\Address::fromPublicKey($publicKey,$networkType);
+    var_dump($account->address);
 ?>
 ```
 
@@ -47,7 +47,7 @@
 ```php
 <?php
     require "vendor/autoload.php";
-    use NEM\Model\Account;
+    use Proximax\Model\Account;
     $privateKey = "760B7E531925FAB015349C12093943E86FBFBE5CB831F14447ED190EC10F6B1B";
     $networkType = "PublicTest";
     
