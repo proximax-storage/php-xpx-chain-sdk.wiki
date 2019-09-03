@@ -10,8 +10,8 @@ account or edit it's properties. This is done via a
   - **Minimum Removal Delta** - The number of signatures needed to remove a cosignatory.
   - **Modifications** - Array of cosigner accounts added or removed from the
     multisignature account. Multsig cosignatory modification type. Supported types are:
-      - `MultisigCosignatoryModificationType::ADD`: Add cosignatory.
-      - `MultisigCosignatoryModificationType::REMOVE`: Remove cosignatory.
+      - `MultisigModificationTypeEnum::ADD`: Add cosignatory.
+      - `MultisigModificationTypeEnum::REMOVE`: Remove cosignatory.
 
 #### How to create multisig account
 
@@ -19,70 +19,124 @@ account or edit it's properties. This is done via a
 <?php
     require "vendor/autoload.php";
 
-    use NEM\Model\Deadline;
-    use NEM\Model\Account;
-    use NEM\Sdk\Transaction;
-    use NEM\Model\Config;
-    use NEM\Infrastructure\Network;
-    use NEM\Model\MultisigCosignatoryModification;
-    use NEM\Model\MultisigCosignatoryModificationType;
-    use NEM\Model\Transaction\ModifyMultisigAccountTransaction;
+    use Proximax\Model\Deadline;
+    use Proximax\Model\Account;
+    use Proximax\Sdk\Transaction;
+    use Proximax\Model\Config;
+    use Proximax\Infrastructure\Network;
+    use Proximax\Model\MultisigCosignatoryModification;
+    use Proximax\Model\MultisigModificationTypeEnum;
+    use Proximax\Model\Transaction\ModifyMultisigAccountTransaction;
+    use Proximax\Model\Transaction\AggregateTransaction;
+    use Proximax\Model\Transaction\LockFundsTransaction;
+    use Proximax\Model\Transaction\CosignatureTransaction;
+    use Proximax\Model\NetworkCurrencyMosaic;
+    use Proximax\Utils\Utils;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
-    $networkType = Network::getIdfromName("PublicTest");
+    $networkType = Network::getIdfromName("MijinTest");
     if ($networkType){
         $config = $config->NewConfig($baseUrl,$networkType,$wsReconnectionTimeout);
     }
 
-    $multisigPrivateKey = "222AC5EDF4695FA4C45DA6E33CEE8EF622267EFEB3A2664EFE116E56AF9C0726";
-    // Cosignature public keys
-    $cosignatoryOnePublicKey   = "990585BBB7C97BB61D90410B67552D82D30738994BA7CF2B1041D1E0A6E4169B";
-    $cosignatoryTwoPublicKey   = "803BD90020E0BB5F0B03AC75C86056A4D4AB5940F2A3A520694D8E7FF217E961";
-    $cosignatoryThreePublicKey = "952C2E8302D2C657BC96A6FC8D72018A55F8B521A3AFC7903C88023D92CEF205";
+    $multisigPrivateKey = "3401374277C42290570A8B88B86BCFCC190DF7808B4F14079F798B0F7D66B9E3";
+	// Cosignature private keys
+    $cosignatoryOnePrivateKey   = "760B7E531925FAB015349C12093943E86FBFBE5CB831F14447ED190EC10F6B1B";
+    $cosignatoryTwoPrivateKey   = "B55478C892A6476760C5E77E443FE411F2D62B0F42496FC12EDB37F3306F8D69";
+    $cosignatoryThreePrivateKey = "D0512165DCF74137B0D6876FC0F6F0E5BAC9F82882A56ADEBA52DBD73C13A025";
     // Minimal approval count
     $minimalApproval = 3;
     // Minimal removal count
     $minimalRemoval = 2;
 
+    $generationHash = "7B631D803F912B00DC0CBED3014BBD17A302BA50B99D233B9C2D9533B842ABDF";
 
     $multisigAccount = (new Account)->newAccountFromPrivateKey($multisigPrivateKey,$networkType);
-    $cosignerOneAccount = (new Account)->newAccountFromPublicKey($cosignatoryOnePublicKey,$networkType);
-    $cosignerTwoAccount = (new Account)->newAccountFromPublicKey($cosignatoryTwoPublicKey,$networkType);
-    $cosignerThreeAccount = (new Account)->newAccountFromPublicKey($cosignatoryThreePublicKey,$networkType);
+    $cosignerOneAccount = (new Account)->newAccountFromPrivateKey($cosignatoryOnePrivateKey,$networkType);
+    $cosignerTwoAccount = (new Account)->newAccountFromPrivateKey($cosignatoryTwoPrivateKey,$networkType);
+    $cosignerThreeAccount = (new Account)->newAccountFromPrivateKey($cosignatoryThreePrivateKey,$networkType);
 
-    $deadline = new Deadline(1); //1 is time include blockchain, unit hour
     $multisigCosignatoryModifications = array(
         new MultisigCosignatoryModification(
-            MultisigCosignatoryModificationType::ADD,
-            $cosignerOneAccount
+            MultisigModificationTypeEnum::ADD,
+            $cosignerOneAccount->getPublicAccount()
         ),
         new MultisigCosignatoryModification(
-            MultisigCosignatoryModificationType::ADD,
-            $cosignerTwoAccount
+            MultisigModificationTypeEnum::ADD,
+            $cosignerTwoAccount->getPublicAccount()
         ),
         new MultisigCosignatoryModification(
-            MultisigCosignatoryModificationType::ADD,
-            $cosignerThreeAccount
+            MultisigModificationTypeEnum::ADD,
+            $cosignerThreeAccount->getPublicAccount()
         )
     );
 
     $multisigTransaction = new ModifyMultisigAccountTransaction(
-        $deadline,
+        new Deadline(1), //1 is time include blockchain, unit hour
         $minimalApproval,
         $minimalRemoval,
         $multisigCosignatoryModifications,
         $networkType
     );
 
-    $signedTransaction = $multisigAccount->sign($multisigTransaction);
+    $multisigTransaction->ToAggregate($multisigAccount->getPublicAccount());
+    $aggregateBoundedTransaction = new AggregateTransaction(
+        new Deadline(1),
+        array($multisigTransaction),
+        $networkType
+    );
+    $aggregateBoundedTransaction->createBonded();
 
-    var_dump($signedTransaction);
+    $signedAggregateBoundedTransaction = $cosignerOneAccount->sign($aggregateBoundedTransaction,$generationHash);
+
+    $duration = (new Utils)->fromBigInt(1000);
+    $lockFundsTrx = new LockFundsTransaction(
+        new Deadline(1),
+        new NetworkCurrencyMosaic(10000000), //deposit mosaic
+        $duration,
+        $signedAggregateBoundedTransaction,
+        $networkType
+    );
+
+    $signedTransaction = $cosignerOneAccount->sign($lockFundsTrx,$generationHash);
     $transaction = new Transaction;
-    $transaction->AnnounceTransaction($config, $signedTransaction->payload);
+    $transaction->AnnounceTransaction($config, $signedTransaction);
+    var_dump($signedTransaction);
+    sleep(30);// 30 seconds
+
+
+    $transaction = new Transaction;
+    $transaction->AnnounceAggregateBondedTransaction($config, $signedAggregateBoundedTransaction);
+    var_dump($signedAggregateBoundedTransaction);
+    sleep(30);// 30 seconds
+
+
+    $signatureOneCosignatureTransaction = new CosignatureTransaction($aggregateBoundedTransaction);
+    $signatureOneCosignatureTransaction->setHash($signedAggregateBoundedTransaction->getHash());
+    $signedSignatureOneCosignatureTransaction = $multisigAccount->signCosignatureTransaction($signatureOneCosignatureTransaction);
+    $transaction = new Transaction;
+    $transaction->AnnounceAggregateBondedCosignatureTransaction($config, $signedSignatureOneCosignatureTransaction);
+    sleep(30);// 30 seconds
+
+
+    $signatureTwoCosignatureTransaction = new CosignatureTransaction($aggregateBoundedTransaction);
+    $signatureTwoCosignatureTransaction->setHash($signedAggregateBoundedTransaction->getHash());
+    $signedSignatureTwoCosignatureTransaction = $cosignerTwoAccount->signCosignatureTransaction($signatureTwoCosignatureTransaction);
+    $transaction = new Transaction;
+    $transaction->AnnounceAggregateBondedCosignatureTransaction($config, $signedSignatureTwoCosignatureTransaction);
+    sleep(30);// 30 seconds
+
+
+    $signatureThreeCosignatureTransaction = new CosignatureTransaction($aggregateBoundedTransaction);
+    $signatureThreeCosignatureTransaction->setHash($signedAggregateBoundedTransaction->getHash());
+    $signedSignatureThreeCosignatureTransaction = $cosignerThreeAccount->signCosignatureTransaction($signatureThreeCosignatureTransaction);
+    $transaction = new Transaction;
+    $transaction->AnnounceAggregateBondedCosignatureTransaction($config, $signedSignatureThreeCosignatureTransaction);
+    sleep(30);// 30 seconds
 
 ?>
 ```
@@ -94,47 +148,48 @@ account or edit it's properties. This is done via a
   - **Minimum Removal Delta** - The number of signatures needed to remove a cosignatory.
   - **Modifications** - Array of cosigner accounts added or removed from the
     multisignature account. Multsig cosignatory modification type. Supported types are:
-      - `MultisigCosignatoryModificationType::ADD`: Add cosignatory.
-      - `MultisigCosignatoryModificationType::REMOVE`: Remove cosignatory.
+      - `MultisigModificationTypeEnum::ADD`: Add cosignatory.
+      - `MultisigModificationTypeEnum::REMOVE`: Remove cosignatory.
 
 ```php
 <?php
     require "vendor/autoload.php";
 
-    use NEM\Model\Deadline;
-    use NEM\Model\Mosaic;
-    use NEM\Model\Account;
-    use NEM\Sdk\Transaction;
-    use NEM\Model\Config;
-    use NEM\Infrastructure\Network;
-    use NEM\Model\MultisigCosignatoryModification;
-    use NEM\Model\MultisigCosignatoryModificationType;
-    use NEM\Model\Transaction\ModifyMultisigAccountTransaction;
-    use NEM\Model\Transaction\AggregateTransaction;
-    use NEM\Model\Transaction\LockFundsTransaction;
-    use NEM\Model\Transaction\CosignatureTransaction;
-    use NEM\Utils\Utils;
+    use Proximax\Model\Deadline;
+    use Proximax\Model\NetworkCurrencyMosaic;
+    use Proximax\Model\Account;
+    use Proximax\Sdk\Transaction;
+    use Proximax\Model\Config;
+    use Proximax\Infrastructure\Network;
+    use Proximax\Model\MultisigCosignatoryModification;
+    use Proximax\Model\MultisigModificationTypeEnum;
+    use Proximax\Model\Transaction\ModifyMultisigAccountTransaction;
+    use Proximax\Model\Transaction\AggregateTransaction;
+    use Proximax\Model\Transaction\LockFundsTransaction;
+    use Proximax\Model\Transaction\CosignatureTransaction;
+    use Proximax\Utils\Utils;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
-    $networkType = Network::getIdfromName("PublicTest");
+    $networkType = Network::getIdfromName("MijinTest");
     if ($networkType){
         $config = $config->NewConfig($baseUrl,$networkType,$wsReconnectionTimeout);
     }
 
-    $multisigPublicKey = "E25F5E9B56973E53B7D1EE4017175A632D5E92807FA6615E9EA12498CE3DDAEB";
-    // Cosignature public keys
-    $cosignatoryOnePrivateKey      = "760B7E531925FAB015349C12093943E86FBFBE5CB831F14447ED190EC10F6B1B";
-    $cosignatoryTwoPrivateKey      = "B55478C892A6476760C5E77E443FE411F2D62B0F42496FC12EDB37F3306F8D69";
-    $cosignatoryToRemovePublicKey = "952C2E8302D2C657BC96A6FC8D72018A55F8B521A3AFC7903C88023D92CEF205";
-    // Minimal approval count
-    $minimalApproval = -1;
-    // Minimal removal count
+    $multisigPublicKey = "357966ED5562BAEBF4CBF9D4CB1C7EC30F910C9ADC1B72093C6FEBAF9A75A8C6";
+   // Cosignature public keys
+   $cosignatoryOnePrivateKey      = "760B7E531925FAB015349C12093943E86FBFBE5CB831F14447ED190EC10F6B1B";
+   $cosignatoryTwoPrivateKey      = "B55478C892A6476760C5E77E443FE411F2D62B0F42496FC12EDB37F3306F8D69";
+   $cosignatoryToRemovePublicKey  = "952C2E8302D2C657BC96A6FC8D72018A55F8B521A3AFC7903C88023D92CEF205";
+   // Minimal approval count
+   $minimalApproval = -1;
+   // Minimal removal count
     $minimalRemoval = -1;
 
+    $generationHash = "7B631D803F912B00DC0CBED3014BBD17A302BA50B99D233B9C2D9533B842ABDF";
 
     $multisigAccount = (new Account)->newAccountFromPublicKey($multisigPublicKey,$networkType);
     $cosignerOneAccount = (new Account)->newAccountFromPrivateKey($cosignatoryOnePrivateKey,$networkType);
@@ -144,7 +199,7 @@ account or edit it's properties. This is done via a
     $deadline = new Deadline(1); //1 is time include blockchain, unit hour
     $multisigCosignatoryModifications = array(
         new MultisigCosignatoryModification(
-            MultisigCosignatoryModificationType::REMOVE,
+            MultisigModificationTypeEnum::REMOVE,
             $cosignerRemoveAccount
         )
     );
@@ -165,19 +220,18 @@ account or edit it's properties. This is done via a
         $networkType
     );
     $aggregateBoundedTransaction->createBonded();
-    $signedAggregateBoundedTransaction = $cosignerOneAccount->sign($aggregateBoundedTransaction);
+    $signedAggregateBoundedTransaction = $cosignerOneAccount->sign($aggregateBoundedTransaction,$generationHash);
 
-    $mosaic = new Mosaic("xpx",10000000); //deposit mosaic
     $duration = (new Utils)->fromBigInt(100);
     $lockFundsTrx = new LockFundsTransaction(
         new Deadline(1),
-        $mosaic,
+        new NetworkCurrencyMosaic(10000000),
         $duration,
         $signedAggregateBoundedTransaction,
         $networkType
     );
 
-    $signedTransaction = $cosignerOneAccount->sign($lockFundsTrx);
+    $signedTransaction = $cosignerOneAccount->sign($lockFundsTrx,$generationHash);
     $transaction = new Transaction;
     $transaction->AnnounceTransaction($config, $signedTransaction);
     sleep(30);// 30 seconds
@@ -186,6 +240,7 @@ account or edit it's properties. This is done via a
     $transaction = new Transaction;
     $transaction->AnnounceAggregateBondedTransaction($config, $signedAggregateBoundedTransaction);
     sleep(30);// 30 seconds
+
 
     $signatureTwoCosignatureTransaction = new CosignatureTransaction($aggregateBoundedTransaction);
     $signatureTwoCosignatureTransaction->setHash($signedAggregateBoundedTransaction->getHash());
