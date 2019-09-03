@@ -9,22 +9,22 @@ Returns AccountInfo for an account.
 ```php
 <?php
     require "vendor/autoload.php";
-    use NEM\Model\Config;
-    use NEM\Sdk\Account;
-    use NEM\Infrastructure\Network;
+    use Proximax\Model\Config;
+    use Proximax\Sdk\Account;
+    use Proximax\Infrastructure\Network;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
     $pKey = "990585BBB7C97BB61D90410B67552D82D30738994BA7CF2B1041D1E0A6E4169B";
-    $netType = Network::getIdfromName("PublicTest");
+    $netType = Network::getIdfromName("MijinTest");
 
     if ($netType){
         $config = $config->NewConfig($baseUrl,$netType,$wsReconnectionTimeout);
     }
-    $address = \NEM\Model\Address::fromPublicKey($pKey,$netType);
+    $address = \Proximax\Model\Address::fromPublicKey($pKey,$netType);
     $Account = new Account;
     $acc = $Account->GetAccountInfo($config,$address->address);
     var_dump($acc);
@@ -41,25 +41,25 @@ Returns AccountInfo for multiple accounts.
 ```php
 <?php
     require "vendor/autoload.php";
-    use NEM\Model\Config;
-    use NEM\Sdk\Account;
-    use NEM\Infrastructure\Network;
+    use Proximax\Model\Config;
+    use Proximax\Sdk\Account;
+    use Proximax\Infrastructure\Network;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
     $pKey1 = "990585BBB7C97BB61D90410B67552D82D30738994BA7CF2B1041D1E0A6E4169B";
-    $pKey2 = "803BD90020E0BB5F0B03AC75C86056A4D4AB5940F2A3A520694D8E7FF217E961";
+    $pKey2 = "952C2E8302D2C657BC96A6FC8D72018A55F8B521A3AFC7903C88023D92CEF205";
 
-    $netType = Network::getIdfromName("PublicTest");
+    $netType = Network::getIdfromName("MijinTest");
 
     if ($netType){
         $config = $config->NewConfig($baseUrl,$netType,$wsReconnectionTimeout);
     }
-    $add1 = \NEM\Model\Address::fromPublicKey($pKey1,$netType);
-    $add2 = \NEM\Model\Address::fromPublicKey($pKey2,$netType);
+    $add1 = \Proximax\Model\Address::fromPublicKey($pKey1,$netType);
+    $add2 = \Proximax\Model\Address::fromPublicKey($pKey2,$netType);
 
     $arr = array($add1->address,$add2->address);
     $Account = new Account;
@@ -77,17 +77,17 @@ Gets an array of confirmed transaction for which an account is signer or recipie
 ```php
 <?php
     require "vendor/autoload.php";
-    use NEM\Model\Config;
-    use NEM\Sdk\Account;
-    use NEM\Infrastructure\Network;
+    use Proximax\Model\Config;
+    use Proximax\Sdk\Account;
+    use Proximax\Infrastructure\Network;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
     $pKey = "990585BBB7C97BB61D90410B67552D82D30738994BA7CF2B1041D1E0A6E4169B";
-    $netType = Network::getIdfromName("PublicTest");
+    $netType = Network::getIdfromName("MijinTest");
 
     if ($netType){
         $config = $config->NewConfig($baseUrl,$netType,$wsReconnectionTimeout);
@@ -109,17 +109,17 @@ A transaction is said to be incoming regarding an account if the account is the 
 ```php
 <?php
     require "vendor/autoload.php";
-    use NEM\Model\Config;
-    use NEM\Sdk\Account;
-    use NEM\Infrastructure\Network;
+    use Proximax\Model\Config;
+    use Proximax\Sdk\Account;
+    use Proximax\Infrastructure\Network;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
     $pKey = "990585BBB7C97BB61D90410B67552D82D30738994BA7CF2B1041D1E0A6E4169B";
-    $netType = Network::getIdfromName("PublicTest");
+    $netType = Network::getIdfromName("MijinTest");
 
     if ($netType){
         $config = $config->NewConfig($baseUrl,$netType,$wsReconnectionTimeout);
@@ -141,17 +141,17 @@ A transaction is said to be outgoing egarding an account if the account is the s
 ```php
 <?php
     require "vendor/autoload.php";
-    use NEM\Model\Config;
-    use NEM\Sdk\Account;
-    use NEM\Infrastructure\Network;
+    use Proximax\Model\Config;
+    use Proximax\Sdk\Account;
+    use Proximax\Infrastructure\Network;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
     $pKey = "990585BBB7C97BB61D90410B67552D82D30738994BA7CF2B1041D1E0A6E4169B";
-    $netType = Network::getIdfromName("PublicTest");
+    $netType = Network::getIdfromName("MijinTest");
 
     if ($netType){
         $config = $config->NewConfig($baseUrl,$netType,$wsReconnectionTimeout);
@@ -174,17 +174,17 @@ receiver and which have not yet been included in a block.
 ```php
 <?php
     require "vendor/autoload.php";
-    use NEM\Model\Config;
-    use NEM\Sdk\Account;
-    use NEM\Infrastructure\Network;
+    use Proximax\Model\Config;
+    use Proximax\Sdk\Account;
+    use Proximax\Infrastructure\Network;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
     $pKey = "990585BBB7C97BB61D90410B67552D82D30738994BA7CF2B1041D1E0A6E4169B";
-    $netType = Network::getIdfromName("PublicTest");
+    $netType = Network::getIdfromName("MijinTest");
 
     if ($netType){
         $config = $config->NewConfig($baseUrl,$netType,$wsReconnectionTimeout);
@@ -204,17 +204,17 @@ receiver and which have not yet been included in a block.
 ```php
 <?php
     require "vendor/autoload.php";
-    use NEM\Model\Config;
-    use NEM\Sdk\Account;
-    use NEM\Infrastructure\Network;
+    use Proximax\Model\Config;
+    use Proximax\Sdk\Account;
+    use Proximax\Infrastructure\Network;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
-    $pKey = "E25F5E9B56973E53B7D1EE4017175A632D5E92807FA6615E9EA12498CE3DDAEB";
-    $netType = Network::getIdfromName("PublicTest");
+    $pKey = "357966ED5562BAEBF4CBF9D4CB1C7EC30F910C9ADC1B72093C6FEBAF9A75A8C6";
+    $netType = Network::getIdfromName("MijinTest");
 
     if ($netType){
         $config = $config->NewConfig($baseUrl,$netType,$wsReconnectionTimeout);
