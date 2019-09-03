@@ -13,33 +13,35 @@ funds become available again in the account that signed the initial lock funds t
 <?php
     require "vendor/autoload.php";
 
-    use NEM\Model\Deadline;
-    use NEM\Model\Mosaic;
-    use NEM\Model\Message;
-    use NEM\Model\Account;
-    use NEM\Sdk\Transaction;
-    use NEM\Model\Config;
-    use NEM\Infrastructure\Network;
-    use NEM\Model\Transaction\TransferTransaction;
-    use NEM\Model\Transaction\AggregateTransaction;
-    use NEM\Model\Transaction\LockFundsTransaction;
-    use NEM\Model\Transaction\CosignatureTransaction;
-    use NEM\Utils\Utils;
+    use Proximax\Model\Deadline;
+    use Proximax\Model\Message;
+    use Proximax\Model\Account;
+    use Proximax\Sdk\Transaction;
+    use Proximax\Model\Config;
+    use Proximax\Infrastructure\Network;
+    use Proximax\Model\Transaction\TransferTransaction;
+    use Proximax\Model\Transaction\AggregateTransaction;
+    use Proximax\Model\Transaction\LockFundsTransaction;
+    use Proximax\Model\Transaction\CosignatureTransaction;
+    use Proximax\Utils\Utils;
+    use Proximax\Model\NetworkCurrencyMosaic;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
-    $networkType = Network::getIdfromName("PublicTest");
+    $networkType = Network::getIdfromName("MijinTest");
     if ($networkType){
         $config = $config->NewConfig($baseUrl,$networkType,$wsReconnectionTimeout);
     }
 
     // Cosignature public keys
-    $firstAccountPrivateKey      = "760B7E531925FAB015349C12093943E86FBFBE5CB831F14447ED190EC10F6B1B";
-    $secondAccountPrivateKey      = "B55478C892A6476760C5E77E443FE411F2D62B0F42496FC12EDB37F3306F8D69";
+	$firstAccountPrivateKey  = "760B7E531925FAB015349C12093943E86FBFBE5CB831F14447ED190EC10F6B1B";
+    $secondAccountPrivateKey = "B55478C892A6476760C5E77E443FE411F2D62B0F42496FC12EDB37F3306F8D69";
     
+    $generationHash = "7B631D803F912B00DC0CBED3014BBD17A302BA50B99D233B9C2D9533B842ABDF";
+
     $firstAccount = (new Account)->newAccountFromPrivateKey($firstAccountPrivateKey,$networkType);
     $secondAccount = (new Account)->newAccountFromPrivateKey($secondAccountPrivateKey,$networkType);
 
@@ -47,7 +49,7 @@ funds become available again in the account that signed the initial lock funds t
     $firstTransaction = new TransferTransaction(
         new Deadline(1),
         $secondAccount->getPublicAccount()->getAddress(),
-        array(new Mosaic("xpx",10)),
+        array(new NetworkCurrencyMosaic(10)),
         new Message("send mosaic"),
         $networkType
     );
@@ -55,7 +57,7 @@ funds become available again in the account that signed the initial lock funds t
     $secondTransaction = new TransferTransaction(
         new Deadline(1),
         $firstAccount->getPublicAccount()->getAddress(),
-        array(new Mosaic("xpx",20)),
+        array(new NetworkCurrencyMosaic(0)),
         new Message("ok"),
         $networkType
     );
@@ -69,26 +71,26 @@ funds become available again in the account that signed the initial lock funds t
         $networkType
     );
     $aggregateBoundedTransaction->createBonded();
-    $signedAggregateBoundedTransaction = $firstAccount->sign($aggregateBoundedTransaction);
+    $signedAggregateBoundedTransaction = $firstAccount->sign($aggregateBoundedTransaction,$generationHash);
 
     $lockFundsTrx = new LockFundsTransaction(
         new Deadline(1),
-        new Mosaic("xpx",10000000), //deposit mosaic
+        new NetworkCurrencyMosaic(10000000), //deposit mosaic
         (new Utils)->fromBigInt(1000),
         $signedAggregateBoundedTransaction,
         $networkType
     );
 
-    $signedTransaction = $firstAccount->sign($lockFundsTrx);
+    $signedTransaction = $firstAccount->sign($lockFundsTrx,$generationHash);
 
     $transaction = new Transaction;
     $transaction->AnnounceTransaction($config, $signedTransaction);
+    var_dump($signedTransaction);
     sleep(30);// 30 seconds
-
 
     $transaction = new Transaction;
     $transaction->AnnounceAggregateBondedTransaction($config, $signedAggregateBoundedTransaction);
-    
+    var_dump($signedAggregateBoundedTransaction);
     sleep(30);// 30 seconds
 
     $signatureSecondAccountTransaction = new CosignatureTransaction($aggregateBoundedTransaction);
