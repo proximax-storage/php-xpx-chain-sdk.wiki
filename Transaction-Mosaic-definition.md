@@ -3,7 +3,7 @@
 
 Before a mosaic can be created or transferred, a corresponding
 definition of the mosaic has to be created and published to the network.
-This is done via a **NewMosaicDefinitionTransaction()**.
+This is done via a **MosaicDefinitionTransaction()**.
 
 - Following parameters are required:
   - **$nonce** - Random number
@@ -41,7 +41,7 @@ This is done via a **NewMosaicDefinitionTransaction()**.
     $config = new Config;
     $network = new Network;
 
-    $baseUrl = "http://192.168.1.41:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
     $networkType = Network::getIdfromName("MijinTest");
     if ($networkType){
