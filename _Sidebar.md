@@ -11,6 +11,8 @@
   * [Announces a transaction](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Menu-Announces-a-transaction)
     * [Transfer](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Transfer)
     * [Register namespace](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Register-namespace)
+    * [Mosaic definition](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Mosaic-definition)
+    * [Mosaic supply change](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Mosaic-supply-change)
     * [Modify multisig account](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Modify-multisig-account)
     * [Aggregate complete](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Aggregate-complete)
     * [Aggregate bounded](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Aggregate)
