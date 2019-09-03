@@ -5,16 +5,16 @@
 <?php
     require "vendor/autoload.php";
 
-    use NEM\Model\Config;
-    use NEM\Infrastructure\Network;
-    use NEM\Sdk\Blockchain;
+    use Proximax\Model\Config;
+    use Proximax\Infrastructure\Network;
+    use Proximax\Sdk\Blockchain;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
-    $networkType = Network::getIdfromName("PublicTest");
+    $networkType = Network::getIdfromName("MijinTest");
     if ($networkType){
         $config = $config->NewConfig($baseUrl,$networkType,$wsReconnectionTimeout);
     }
@@ -34,16 +34,16 @@
 <?php
     require "vendor/autoload.php";
 
-    use NEM\Model\Config;
-    use NEM\Infrastructure\Network;
-    use NEM\Sdk\Blockchain;
+    use Proximax\Model\Config;
+    use Proximax\Infrastructure\Network;
+    use Proximax\Sdk\Blockchain;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
-    $networkType = Network::getIdfromName("PublicTest");
+    $networkType = Network::getIdfromName("MijinTest");
     if ($networkType){
         $config = $config->NewConfig($baseUrl,$networkType,$wsReconnectionTimeout);
     }
@@ -64,16 +64,16 @@
 <?php
     require "vendor/autoload.php";
 
-    use NEM\Model\Config;
-    use NEM\Infrastructure\Network;
-    use NEM\Sdk\Blockchain;
+    use Proximax\Model\Config;
+    use Proximax\Infrastructure\Network;
+    use Proximax\Sdk\Blockchain;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
-    $networkType = Network::getIdfromName("PublicTest");
+    $networkType = Network::getIdfromName("MijinTest");
     if ($networkType){
         $config = $config->NewConfig($baseUrl,$networkType,$wsReconnectionTimeout);
     }
@@ -94,20 +94,20 @@
 <?php
     require "vendor/autoload.php";
 
-    use NEM\Model\Config;
-    use NEM\Infrastructure\Network;
-    use NEM\Sdk\Blockchain;
+    use Proximax\Model\Config;
+    use Proximax\Infrastructure\Network;
+    use Proximax\Sdk\Blockchain;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
-    $networkType = Network::getIdfromName("PublicTest");
+    $networkType = Network::getIdfromName("MijinTest");
     if ($networkType){
         $config = $config->NewConfig($baseUrl,$networkType,$wsReconnectionTimeout);
     }
-    $height = 401534;
+    $height = 6891;
     $transactions = (new Blockchain)->GetBlockTransactions($config,$height);
     var_dump($transactions);
 
@@ -121,16 +121,16 @@
 <?php
     require "vendor/autoload.php";
 
-    use NEM\Model\Config;
-    use NEM\Infrastructure\Network;
-    use NEM\Sdk\Blockchain;
+    use Proximax\Model\Config;
+    use Proximax\Infrastructure\Network;
+    use Proximax\Sdk\Blockchain;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
-    $networkType = Network::getIdfromName("PublicTest");
+    $networkType = Network::getIdfromName("MijinTest");
     if ($networkType){
         $config = $config->NewConfig($baseUrl,$networkType,$wsReconnectionTimeout);
     }
@@ -146,14 +146,14 @@
 <?php
     require "vendor/autoload.php";
 
-    use NEM\Model\Config;
-    use NEM\Infrastructure\Network;
-    use NEM\Sdk\Blockchain;
+    use Proximax\Model\Config;
+    use Proximax\Infrastructure\Network;
+    use Proximax\Sdk\Blockchain;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
     $networkType = Network::getIdfromName("PublicTest");
     if ($networkType){
