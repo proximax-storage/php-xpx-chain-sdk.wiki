@@ -13,41 +13,42 @@ To create Transfer Transaction use **new TransferTransaction()**.
 <?php
     require "vendor/autoload.php";
 
-    use NEM\Model\Transaction\TransferTransaction;
-    use NEM\Model\Deadline;
-    use NEM\Model\Address;
-    use NEM\Model\Message;
-    use NEM\Model\Mosaic;
-    use NEM\Model\Account;
-    use NEM\Sdk\Transaction;
-    use NEM\Model\Config;
-    use NEM\Infrastructure\Network;
+    use Proximax\Model\Transaction\TransferTransaction;
+    use Proximax\Model\Deadline;
+    use Proximax\Model\Address;
+    use Proximax\Model\Message;
+    use Proximax\Model\Account;
+    use Proximax\Sdk\Transaction;
+    use Proximax\Model\Config;
+    use Proximax\Infrastructure\Network;
+    use Proximax\Model\NetworkCurrencyMosaic;
 
     $config = new Config;
     $network = new Network;
   
-    $baseUrl = "http://bctestnet1.xpxsirius.io:3000";
+    $baseUrl = "http://localhost:3000";
     $wsReconnectionTimeout = 5000;
-    $networkType = Network::getIdfromName("PublicTest");
+    $networkType = Network::getIdfromName("MijinTest");
     if ($networkType){
         $config = $config->NewConfig($baseUrl,$networkType,$wsReconnectionTimeout);
     }
 
-    $privateKey = "D0512165DCF74137B0D6876FC0F6F0E5BAC9F82882A56ADEBA52DBD73C13A025";
+    $privateKey = "14F8423888AE5F719B06FF5B5B242DDD31CE8003639FC69A2D3EFB82E32A2FBF";
     $deadline = new Deadline(1); //1 is time include blockchain, unit hour
-    $address = new Address("VC6UUGZLEIAGRXCJXMEUEH2QE7VVMYC3Z67RVRIN", $networkType);
-    $mosaic = new Mosaic("xpx",10);
+    $address = new Address("SC6UUGZLEIAGRXCJXMEUEH2QE7VVMYC3Z55I3QJW", $networkType);
+    $mosaic = new NetworkCurrencyMosaic(9000000000000);
     $message = new Message("Hello world");
+
+    $generationHash = "7B631D803F912B00DC0CBED3014BBD17A302BA50B99D233B9C2D9533B842ABDF";
 
     $transfer = new TransferTransaction($deadline,$address,array($mosaic),$message,$networkType);
 
     $account = (new Account)->newAccountFromPrivateKey($privateKey,$networkType);
     
-    $signed = $account->sign($transfer);
-
+    $signed = $account->sign($transfer,$generationHash);
+    var_dump($signed);
     $transaction = new Transaction;
-    $transaction->AnnounceTransaction($config, $signed->payload);
-
+    $transaction->AnnounceTransaction($config, $signed);
 ?>
 ```
 
