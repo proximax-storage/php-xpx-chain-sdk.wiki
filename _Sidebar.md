@@ -6,6 +6,7 @@
   * [Get Accounts info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Account-info)
   * [Get Transactions info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Transactions-info)
   * [Get Mosaic info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Mosaic-info)
+  * [Get Namespace info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Namespace-info)  
   * [Get BlockChain info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-BlockChain-info)
   * [Get Network info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Network-info)
   * [Get Metadata info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Metadata-info)
