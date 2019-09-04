@@ -8,6 +8,8 @@
   * [Get Mosaic info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Mosaic-info)
   * [Get BlockChain info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-BlockChain-info)
   * [Get Network info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Network-info)
+  * [Get Metadata info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Metadata-info)
+  * [Get Account Properties info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Account-properties-info)
   * [Announces a transaction](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Menu-Announces-a-transaction)
     * [Transfer](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Transfer)
     * [Register namespace](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Register-namespace)
