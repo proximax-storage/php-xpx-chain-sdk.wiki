@@ -57,6 +57,13 @@
 
 - Get Account Properties
 
+### [Contract gets](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Contract-info)
+
+- Get Contracts info for Account
+- Get Contracts info for Accounts
+- Get Contract info from ContractId
+- Get Contracts info from ContractIds
+
 ### [Transfer Transaction](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Transfer)
 
  - Announce a transfer transaction
