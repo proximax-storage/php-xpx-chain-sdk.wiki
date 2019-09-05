@@ -11,6 +11,7 @@
   * [Get Network info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Network-info)
   * [Get Metadata info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Metadata-info)
   * [Get Account Properties info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Account-properties-info)
+  * [Get Contract info](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Get-Contract-info)
   * [Announces a transaction](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Menu-Announces-a-transaction)
     * [Transfer](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Transfer)
     * [Register namespace](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Register-namespace)
