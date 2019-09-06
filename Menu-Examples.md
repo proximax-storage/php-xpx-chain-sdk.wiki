@@ -109,6 +109,20 @@
  - Announce a modify mosaic metadata transaction
  - Announce a modify namespace metadata transaction
 
+### [Modify alias transaction](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Alias)
+
+ - Announce a address alias transaction
+ - Announce a mosaic alias transaction
+
+### [Account link transaction](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Account-link)
+
+ - Announce a account link transaction
+
+### [Upgrade config transaction](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Upgrade-config)
+
+ - Announce a network config transaction
+ - Announce a blockchain upgrade transaction
+
 ### [Websocket](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Websocket)
 
  - Subscribe a block
