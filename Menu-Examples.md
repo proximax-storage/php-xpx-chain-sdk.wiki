@@ -67,6 +67,7 @@
 ### [Transfer Transaction](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Transfer)
 
  - Announce a transfer transaction
+ - Announce a transfer transaction with a namespace
 
 ### [Register namespace transaction](https://github.com/proximax-storage/php-xpx-chain-sdk/wiki/Transaction-Register-namespace)
 
